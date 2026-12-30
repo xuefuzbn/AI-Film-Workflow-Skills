@@ -1,6 +1,6 @@
 # The Last Bus · A 12-second exercise
 
-[English guide](../README.en.md) · [简体中文](last-bus.md)
+[English guide](../README.md) · [简体中文](last-bus.md)
 
 This fictional example covers planning and budgeting. No footage was generated.
 

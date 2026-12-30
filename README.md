@@ -1,146 +1,149 @@
-# 用 Codex 做一部 AI 短片
+# Make an AI Short Film with Codex
 
-**简体中文** · [English](README.en.md)
+[简体中文](README.zh-CN.md) · **English**
 
-有了故事，却不知道第一个镜头该拍什么？把故事发给 Codex，告诉它片长和你想让观众看到的细节。它可以帮你列出每一镜拍什么、拍多久、配什么声音，再写出能交给视频生成工具的描述。
+Have a story but no idea what to put in the first shot? Give Codex the story, the running time, and the details you want the audience to notice. It can plan what to show, how long to hold each shot, and what we should hear. Then it can write prompts for a video generator.
 
-这里有 **11 个可以单独使用的 Skill**。每个 Skill 都是一份写给 Codex 的工作指南。比如，导演指南教它把故事拆成镜头，审片指南教它检查观众在哪一秒可能看不懂。你可以只挑一个用。
+This collection contains **11 independent skills**. Each skill is a set of instructions for Codex. The directing skill breaks a scene into shots. The review skill helps pinpoint the moment a viewer might lose the thread. Start with whichever one you need.
 
-[先试一个故事](#先试一个故事) · [模型怎么选](#模型怎么选) · [安装](#安装) · [按任务找指南](#按任务找指南)
+[Try a scene](#try-a-scene) · [Choose a model](#choose-a-model) · [Install](#install) · [Find a skill](#find-a-skill)
 
-## 先看一段实际作品
+## Watch a scene from the film
 
-**《谁来演孙悟空》第三回 · 掌中逃脱**　约 24 秒，无声循环播放
+**Who Will Play the Monkey King? · Chapter 3 · Escape from the Giant Hand**  
+24 seconds, silent loop
 
-一只巨掌把悟空和桃子一起抓住了。悟空变成跳蚤，给掌心挠痒痒，趁大手松开时逃了出去。
+A giant hand closes around Wukong and a peach. Wukong turns into a flea and tickles the palm. As the fingers loosen, he makes his escape.
 
-![掌中逃脱，24 秒完整片段](examples/palm.gif)
+![Escape from the Giant Hand, the full 24-second scene](examples/palm.gif)
 
-**Codex 在这段短片里能帮什么忙？**
+**How can Codex help plan a scene like this?**
 
-假设你只写了一句「悟空变成跳蚤，给巨掌挠痒痒，趁机逃走」，可以让 Codex 把它拆成几个镜头。下面是按片段整理的例子。
+Start with one sentence. “Wukong turns into a flea, tickles the giant hand, and escapes.” Ask Codex to turn that action into shots. Here’s how the finished scene breaks down.
 
-| 时间 | 这一镜怎么拍 |
+| Time | What to show |
 |---|---|
-| 0–4.5 秒 | 从水面往上看，斗笠翻过来，变成一只托住桃子和鱼的巨掌。 |
-| 4.5–9 秒 | 换到掌心里往外看。手指慢慢合拢，天光只剩下一条缝。 |
-| 9–14 秒 | 靠近拍，观众能看清小跳蚤正在挠掌心。 |
-| 14–19 秒 | 镜头跟着跳蚤飞上天，它在空中翻身，朝桃子扑过去。 |
-| 19–24 秒 | 切回看台，桃子落到人手里。 |
+| 0–4.5 s | Look up from the water. A straw hat flips over and becomes a giant hand cradling a peach and a fish. |
+| 4.5–9 s | Look out from inside the palm. The fingers close until only a sliver of daylight remains. |
+| 9–14 s | Move in close enough to see the tiny flea tickling the palm. |
+| 14–19 s | Follow the flea into the sky as it flips over and dives toward the peach. |
+| 19–24 s | Cut back to the stands. Someone catches the peach. |
 
-这张表就是分镜表。Codex 帮你想好每一镜怎么拍，再用可灵等视频工具分别生成画面，最后剪在一起。
+This is a **shot list**. Once you have a plan, you can generate each shot in a tool such as Kling and cut the clips together.
 
-## 先试一个故事
+## Try a scene
 
-下载并解压仓库，用 Codex 打开解压后的文件夹。复制下面这段话就能试，不用准备图片或接入视频平台。
+Download the repository as a ZIP, extract it, and open the folder in Codex. Paste the prompt below. All you need for this exercise is text.
 
 ```text
-请按 skills/film-director/SKILL.md 帮我设计一条 12 秒的横屏短片。
+Use en/skills/film-director/SKILL.md to plan a 12-second landscape short.
 
-末班车上，女孩隔着车窗向父亲挥手。父亲笑着挥手回应。
-车开走了，他才摊开另一只手。女孩把家门钥匙落在他这里了。
+A girl waves to her father through the window of the last bus home.
+He smiles and waves back. Only after the bus pulls away does he open
+his other hand. She left her house key with him.
 
-不要对白。最后两秒才让观众看到钥匙。
-请列一张表，写明每段时间、画面和声音。先只写方案。
+No dialogue. Keep the key hidden until the final two seconds.
+Give me a table with timing, picture, and sound. Just plan the shots.
 ```
 
-你会得到一份类似这样的拍摄计划，影视制作里叫作**分镜表**。
+Here’s one possible shot list.
 
-| 时间 | 观众看到什么 | 观众听到什么 |
+| Time | What we see | What we hear |
 |---|---|---|
-| 0–3 秒 | 从女孩肩后看向站台，父亲抬起右手。 | 车门提示音 |
-| 3–6 秒 | 从车外看女孩，她笑着挥手。 | 车门合上 |
-| 6–10 秒 | 车驶出画面，父亲放下右手，低下头。 | 引擎声渐远 |
-| 10–12 秒 | 镜头靠近父亲的左手，手心摊开，露出钥匙。 | 钥匙轻响 |
+| 0–3 s | Over the girl’s shoulder, her father raises his right hand at the bus stop. | The door chime |
+| 3–6 s | From outside the bus, we see her smile and wave. | The doors close |
+| 6–10 s | The bus leaves the frame. Her father lowers his right hand and looks down. | The engine fades |
+| 10–12 s | Close on his left hand as he opens it to reveal the key. | A faint metallic clink |
 
-为什么要写声音？如果第 6 秒就响起钥匙碰撞声，观众可能提前猜到结尾。这时只要把声音挪到手掌打开的瞬间，就值得再看一遍效果。
+Why plan sound? If the key jingles at six seconds, viewers might guess the ending early. Try moving the sound to the instant his hand opens and watch again.
 
-接着可以问「把第一个镜头写成一段能直接给视频模型用的中文描述。父亲用右手挥手，左手一直在画面外。」
+For the next step, ask “Write a video prompt for the first shot. The father waves with his right hand. Keep his left hand out of frame throughout.”
 
-[看完整练习，继续检查机位、计算生成费用和修改剪辑](examples/last-bus.md)
+[Continue the exercise with camera placement, generation costs, and an editing test](examples/last-bus.en.md)
 
-## 模型怎么选
+## Choose a model
 
-**只想试上面的例子，用 Codex 里能处理中文文字的模型就够了。** 安装这套指南不会自动开通视频生成服务。
+**A text model in Codex is enough for the exercise above.** Video generation requires separate access to a video tool.
 
-| 我想做什么 | 需要什么能力 | 怎么开始 |
+| Goal | Capability | Where to start |
 |---|---|---|
-| 想故事、改剧本、列分镜 | 文本理解和推理 | 短场景先用当前模型。长剧本要同时核对前后情节时，选能读完整稿、擅长推理的模型。 |
-| 检查两张图里的人物是否一致 | 能看图的模型 | 一起提供已选人物图和新图，说明哪张是标准。要画新图还需图像生成工具。 |
-| 把一个镜头做成视频 | 视频生成工具，例如可灵 | 只有文字就选文生视频。已有满意的起始画面就选支持首帧的图生视频。先试一镜，再决定是否做全片。 |
-| 检查对白、动作和剪辑节奏 | 能读取视频和声音的工具 | 提供带原声的片段。只有截图时可以看构图，无法核对声音和动作是否同步。 |
+| Develop a story, revise a script, or plan shots | Text and reasoning | Try your current model for a short scene. For continuity across a long script, choose one that can read the whole draft and reason across scenes. |
+| Compare character designs | Image understanding | Supply the approved design and the new image together. Identify the reference. Creating new artwork also requires an image generator. |
+| Turn a shot into video | A video generator such as Kling | Use text-to-video for a written prompt. If you have an opening frame, choose image-to-video with first-frame support. Test one shot first. |
+| Check dialogue, movement, or pacing | Video and audio playback or analysis | Supply the clip with its original audio. Stills can show composition, but they cannot establish sync. |
 
-这 11 份指南里，只有可灵任务指南专门针对可灵。使用其他视频平台时，也能把分镜和画面描述带过去。提交前看清平台当前支持的时长、参考图、声音和费用。
+Only the Kling skill targets a specific video platform. You can use the shot lists and prompts elsewhere. Before submitting, check the available durations, reference formats, audio options, and prices.
 
-### 作者实际使用的配置
+### What the filmmaker used
 
-| 制作环节 | 《谁来演孙悟空》怎么做 | 你可以怎么选 |
+| Stage | How we made *Who Will Play the Monkey King?* | What to try |
 |---|---|---|
-| 剧本和分镜 | 在 Codex 中反复试读剧本，拆出每个镜头的动作、时长和声音。 | 第一次练习只用文字即可。 |
-| 生成画面 | 上方片段用可灵中国区 Kling 4.5 分镜头生成，再剪到一起。 | 先拿一张起始画面试做一个镜头，检查人物动作和道具是否连贯。 |
-| 人物对白 | 优先保留可灵生成的原声。缺词时用本地完整版 ZipVoice 试补，再和原声比较。 | 没有对白就跳过。使用有授权的声音素材。 |
-| 剪辑 | 从每条生成结果中选取需要的部分，按动作衔接。 | 先按原速连看，找出具体看不懂的地方再调整。 |
+| Script and shots | We reread drafts in Codex and planned the action, timing, and sound for each shot. | Start with text alone. |
+| Video | We generated individual shots for the scene above with Kling 4.5 on the Chinese platform, then edited them together. | Test one opening frame and check movement and prop continuity. |
+| Dialogue | We kept Kling’s original performances where possible. For missing words, we tried the full local version of ZipVoice and compared the result with the original. | Skip this for silent scenes. Use voice material you have permission to use. |
+| Editing | We selected portions of each take and matched the action across cuts. | Watch at normal speed first. Find the precise point of confusion before making changes. |
 
-这是本片的制作记录。上方公开片段去掉了音轨，只展示画面和剪辑。下方《末班车》是另一个虚构的文字练习。
+The public clip is silent to showcase the visuals and editing. *The Last Bus* is a separate fictional exercise.
 
-## 安装
+## Install
 
-### 让 Codex 帮你安装
+### Ask Codex to install the skills
 
-在自己的影视项目里给 Codex 发这句话。也可以把“全部 11 个”改为技能名。
+Open your film project and paste this request. To install just one skill, replace “all 11 skills” with its name.
 
 ```text
-请从 https://github.com/xuefuzbn/AI-Film-Workflow-Skills 获取 skills 目录下全部 11 个技能，
-逐个放进当前项目的 .agents/skills/。已有同名目录先跳过并列出来。
-检查每个技能目录下都有 SKILL.md。不要改动剧本、素材或其他配置。
+From https://github.com/xuefuzbn/AI-Film-Workflow-Skills, copy all 11 skills
+from en/skills/ into this project's .agents/skills/ directory.
+Skip and list any folders that already exist. Verify that each skill folder
+contains SKILL.md. Leave scripts, footage, and unrelated settings untouched.
 ```
 
-### 手动安装
+### Install manually
 
-1. 点击本页上方 **Code → Download ZIP**，解压后打开 `skills`。
-2. 把需要的 `film-*` 文件夹复制到你的项目根目录下的 `.agents/skills/`。目录不存在时创建。已有同名技能时先比对。
-3. 在该项目新开 Codex 会话，输入 `$film-director` 加具体任务。也可以直接指定文件路径。
+1. Select **Code → Download ZIP** on the [repository homepage](https://github.com/xuefuzbn/AI-Film-Workflow-Skills). Extract the archive and open `en/skills/`.
+2. Copy the `film-*` folders you want into `.agents/skills/` at the root of your project. Create the directory if needed. Both languages use the same skill names, so pick one language per skill.
+3. Start a new Codex chat in the project. Type `$film-director` followed by your request, or point Codex to the file directly.
 
-正确的目录结构如下。注意不要多套一层 `skills`。
+Keep each skill directly inside `.agents/skills/`.
 
 ```text
-你的项目/
+your-project/
 ├── .agents/
 │   └── skills/
 │       ├── film-director/
 │       │   └── SKILL.md
 │       └── film-review/
 │           └── SKILL.md
-└── 剧本.md
+└── screenplay.md
 ```
 
-## 按任务找指南
+## Find a skill
 
-点击左栏的中文名称可以查看指南。安装后，直接复制右栏整句发给 Codex，再附上自己的材料。每行开头的英文是调用名称，不用背。
+Select a task to read the guide. After installation, copy the prompt on the right into Codex and attach your material.
 
-| 我想解决的问题 | 可以直接复制的指令 |
+| Task | Prompt to copy |
 |---|---|
-| [把真实经历写成故事](skills/film-story-research/SKILL.md) | `$film-story-research 从这段经历里找出两个人各自想要什么，写成三个能拍出来的场景。` |
-| [比较两个结尾](skills/film-blind-read/SKILL.md) | `$film-blind-read 帮我设计一份问卷，看看读者能不能看懂这两个结尾。问题里别透露答案。` |
-| [缩短片长](skills/film-runtime-cut/SKILL.md) | `$film-runtime-cut 这版有 8 分钟，帮我缩到 7 分钟。列出哪里能删、各省几秒。` |
-| [把故事拆成镜头](skills/film-director/SKILL.md) | `$film-director 把这段告别写成 12 秒分镜表，最后两秒才看到钥匙。` |
-| [决定从哪里拍](skills/film-cinematography/SKILL.md) | `$film-cinematography 从车里拍和从站台拍有什么区别？怎样才能先藏住钥匙？` |
-| [检查人物有没有变样](skills/film-style-continuity/SKILL.md) | `$film-style-continuity 第一张是我选好的造型，帮我检查后两张里的脸、衣服和发型。` |
-| [估算生成费用](skills/film-production/SKILL.md) | `$film-production 按这张价目表，算算每个镜头各做两版要花多少钱。` |
-| [找回可灵生成结果](skills/film-kling/SKILL.md) | `$film-kling 上次提交后断网了，帮我查原任务，别重新生成。` |
-| [修补一句对白](skills/film-dialogue-match/SKILL.md) | `$film-dialogue-match 这句最后一个字听不清，帮我查是音乐太响还是原声缺字。` |
-| [检查剪好的视频](skills/film-review/SKILL.md) | `$film-review 看这段视频，你在哪一秒猜到了结尾？怎样能让观众晚一点发现？` |
-| [在 Codex 新聊天里接着做这部片](skills/film-production-handoff/SKILL.md) | `$film-production-handoff 我要在 Codex 里新开一个聊天。请把当前进度、已选镜头的文件位置和下一步写成一份交接.md。` |
+| [Adapt a true story](en/skills/film-story-research/SKILL.md) | `$film-story-research What does each person want in this account? Turn the conflict into three scenes I can film.` |
+| [Compare two endings](en/skills/film-blind-read/SKILL.md) | `$film-blind-read Design a questionnaire to see whether readers understand these endings. Keep the questions spoiler-free.` |
+| [Shorten a film](en/skills/film-runtime-cut/SKILL.md) | `$film-runtime-cut Cut this draft from eight minutes to seven. Show what to trim and how many seconds each change saves.` |
+| [Plan a scene](en/skills/film-director/SKILL.md) | `$film-director Turn this farewell into a 12-second shot list. Reveal the key only in the last two seconds.` |
+| [Place the camera](en/skills/film-cinematography/SKILL.md) | `$film-cinematography Compare shooting from inside the bus and from the curb. How can we keep the key hidden?` |
+| [Check a character design](en/skills/film-style-continuity/SKILL.md) | `$film-style-continuity The first image is approved. Check the face, clothes, and hair in the next two images against it.` |
+| [Estimate generation costs](en/skills/film-production/SKILL.md) | `$film-production Use this rate card to estimate the cost of generating two takes of each shot.` |
+| [Recover a Kling result](en/skills/film-kling/SKILL.md) | `$film-kling My connection dropped after submission. Check the existing job without submitting it again.` |
+| [Repair a line](en/skills/film-dialogue-match/SKILL.md) | `$film-dialogue-match I can’t hear the last word. Is the music covering it, or is it missing from the recording?` |
+| [Review a cut](en/skills/film-review/SKILL.md) | `$film-review At what point could you guess the ending? How could we delay the reveal?` |
+| [Continue in a new Codex chat](en/skills/film-production-handoff/SKILL.md) | `$film-production-handoff I’m starting a new Codex chat. Save our progress, selected clip paths, and next steps in handoff.md.` |
 
-### 在 Codex 里新开聊天，怎么接着做？
+### Continue in a new Codex chat
 
-这里的“聊天”指你和 Codex 讨论短片的聊天窗口，和片中人物说的台词无关。比如你昨天选好了三个镜头，今天想在同一项目里新开聊天做剪辑。
+Suppose you selected three clips yesterday and want to start editing in a fresh Codex conversation today.
 
-1. 在昨天的聊天里发送表格最后一行的指令，把进度保存成项目里的 `交接.md`。
-2. 在同一项目新开聊天，发送「请先读交接.md，核对已选的三个镜头，接着排剪辑顺序。不要重新生成视频。」
+1. In yesterday’s chat, use the last prompt in the table to save `handoff.md` in your project.
+2. Open a new chat in the same project and ask “Read handoff.md, check the three selected clips, and suggest a cutting order. Don’t regenerate the footage.”
 
-这样新聊天可以直接从文件接手，无需你重讲选片过程。
+The file gives the new chat the context it needs without making you explain every choice again.
 
-模拟读者的意见只能帮助发现疑点。要判断真实观众的反应，请把样片给没看过剧本的人看。
+Simulated readers can flag potential misunderstandings. To learn how real viewers react, show the cut to people who haven’t read the script.
 
-欢迎通过 Issues 反馈问题。请用虚构或脱敏的例子，别贴出私人素材、账号信息或未公开的剧本。
+Feedback is welcome in Issues. Use fictional or anonymized examples and keep private footage, credentials, and unpublished scripts out of public posts.

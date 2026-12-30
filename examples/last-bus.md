@@ -2,7 +2,7 @@
 
 [English](last-bus.en.md)
 
-[返回安装与技能索引](../README.md)
+[返回安装与技能索引](../README.zh-CN.md)
 
 下面是虚构案例。示例只做纸面设计和预算演算，未生成视频。
 

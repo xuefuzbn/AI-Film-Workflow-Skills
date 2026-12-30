@@ -1,6 +1,6 @@
 # Make an AI Short Film with Codex
 
-[简体中文](README.md) · **English**
+[简体中文](README.zh-CN.md) · **English**
 
 Have a story but no idea what to put in the first shot? Give Codex the story, the running time, and the details you want the audience to notice. It can plan what to show, how long to hold each shot, and what we should hear. Then it can write prompts for a video generator.
 
